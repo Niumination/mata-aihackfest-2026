@@ -4,7 +4,7 @@
 
 > **“Uang itu uangmu. MATA membacanya.”**
 
-|[🟢 DASHBOARD LIVE](https://mata.niumination.web.id) &nbsp;·&nbsp; [▶️ VIDEO DEMO](https://youtu.be/dbw5KVA75q8) &nbsp;·&nbsp; [📰 ARTIKEL](https://www.linkedin.com/pulse/triliunan-rupiah-sudah-dibuka-tidak-ada-yang-membacanya-kali-0v7xc)
+|[🟢 DASHBOARD LIVE](https://mata.niumination.web.id) &nbsp;·&nbsp; [▶️ VIDEO DEMO](https://youtu.be/dbw5KVA75q8) &nbsp;·&nbsp; [📰 ARTIKEL](https://www.linkedin.com/pulse/triliunan-rupiah-sudah-dibuka-tidak-ada-yang-membacanya-kali-0v7xc) &nbsp;·&nbsp; [🏆 JUARA #3 FAVORITE](JUARA.md)
 
 **AI HackFest 2026 · Batch 3** — Kategori *Digital Safety & Public Good / AI Agent* — Peserta: **Afrizal Munthe**
 
