@@ -46,6 +46,14 @@ def _notify_due(prev, sig):
 
 
 def cycle(cfg_path=CONFIG_PATH, quiet=False):
+    try:
+        from mata import edge_ingest
+        _n = edge_ingest.ingest()
+        if not quiet and (_n.get("inaproc") or _n.get("spse")):
+            print(f"Edge ingest: {_n}")
+    except Exception as _e:
+        if not quiet:
+            print("edge ingest (non-fatal):", _e)
     cfg = load_cfg(cfg_path)
     out_dir = os.path.join(BASE_DIR, cfg.get("output_dir", "output"))
     log = []

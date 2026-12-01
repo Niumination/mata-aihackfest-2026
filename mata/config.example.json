@@ -4,7 +4,7 @@
   "fiscal_year": 2026,
   "thresholds": {
     "d1_min_value": 500000000,
-    "d1_deviation": 0.30,
+    "d1_deviation": 0.3,
     "d2_extreme_packages": 15,
     "d2_min_share": 0.05,
     "d3_window_days": 10,
@@ -30,5 +30,11 @@
     "api_key": "",
     "model": "gpt-4o-mini"
   },
-  "output_dir": "output"
+  "output_dir": "output",
+  "edge": {
+    "push_token": ""
+  },
+  "spse": {
+    "push_token": ""
+  }
 }
