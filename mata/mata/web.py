@@ -1508,7 +1508,9 @@ function esc(s){{ var d=document.createElement('div'); d.textContent=(s==null?''
   }}
   var h = '<table class="light"><tr><td>Paket</td><td class="num">HPS</td>'
         + '<td>Tutup pendaftaran</td><td>Jenis</td><td></td></tr>';
-  rows.forEach(function(p){{
+  var slim = rows.slice(0, 40);
+  var sMore = rows.length - slim.length;
+  slim.forEach(function(p){{
    h += '<tr><td>' + (p.nama || p.name || '—')
       + (p.ulang ? ' <span class="risk r-mid">ULANG</span>' : '') + '</td>'
       + '<td class="num mono">' + fmtRp(p.hps != null ? p.hps : p.hps_str) + '</td>'
@@ -1516,6 +1518,7 @@ function esc(s){{ var d=document.createElement('div'); d.textContent=(s==null?''
       + '<td class="small">' + (p.jenis === 'nontender' ? 'Non-tender' : 'Tender') + '</td>'
       + '<td class="num"><a href="' + (p.url || '') + '" target="_blank" rel="noopener">SPSE ↗</a></td></tr>';
   }});
+  if(sMore > 0) h += '<tr><td colspan="5" class="small" style="text-align:center;color:var(--mut)">… ' + sMore.toLocaleString('id-ID') + ' paket lain di dataset lengkap</td></tr>';
   body.innerHTML = h + '</table>';
   var age = d.fetched_at ? Math.max(0, Math.round((Date.now()/1000 - d.fetched_at)/60)) : null;
   meta.textContent = rows.length + ' PAKET TERBUKA'
@@ -1610,7 +1613,9 @@ function esc(s){{ var d=document.createElement('div'); d.textContent=(s==null?''
   var h = '<table class="light"><tr><td>Paket</td><td>SKPD</td><td>Jenis</td>'
        + '<td>Status</td>' + (hasWinner ? '<td>Penyedia</td>' : '')
        + '<td class="num">Nilai</td></tr>';
-  rows.forEach(function(r){{
+  var rlim2 = rows.slice(0, 40);
+  var rMore2 = rows.length - rlim2.length;
+  rlim2.forEach(function(r){{
    var paket = pick(r, ['nama_paket','nama_paket_pengadaan','paket','nama_kegiatan']);
    var skpd = pick(r, ['nama_satuan_kerja','satker','satuan_kerja','instansi']);
    var jenis = pick(r, ['jenis_pengadaan','kategori','kategori_pengadaan']);
@@ -1622,14 +1627,17 @@ function esc(s){{ var d=document.createElement('div'); d.textContent=(s==null?''
       + (hasWinner ? '<td class="small">' + (winner || '—') + '</td>' : '')
       + '<td class="num mono">' + fmtNilai(nilai) + '</td></tr>';
   }});
+  if(rMore2 > 0) h += '<tr><td colspan="6" class="small" style="text-align:center;color:var(--mut)">… ' + rMore2.toLocaleString('id-ID') + ' paket lain di dataset lengkap (unduh CSV)</td></tr>';
   body.innerHTML = h + '</table>';
-  meta.textContent = (d.status === 'live' ? 'LIVE' : 'CACHE LAMA') + ' · INAPROC';
+  meta.textContent = (d.status === 'live' ? 'LIVE' : 'SNAPSHOT') + ' · INAPROC · ' + rows.length.toLocaleString('id-ID') + ' paket';
   if(rbody && rmeta){{
    if(!rrows.length){{ rbody.innerHTML = '<p class="note">Belum ada data RUP.</p>'; rmeta.textContent = 'KOSONG'; }}
    else{{
     var rh = '<table class="light"><tr><td>Kode</td><td>Paket</td><td>Cara Pengadaan</td>'
        + '<td>Sumber Dana</td><td>SKPD</td><td class="num">Nilai</td></tr>';
-    rrows.forEach(function(r){{
+    var rlim = rrows.slice(0, 40);
+    var rMore = rrows.length - rlim.length;
+    rlim.forEach(function(r){{
      var kode = pick(r, ['kode_rup','kode']);
      var rpaket = pick(r, ['nama_paket','paket','nama_kegiatan']);
      var cara = pick(r, ['cara_pengadaan_label','cara_pengadaan','metode_pengadaan']);
@@ -1641,8 +1649,9 @@ function esc(s){{ var d=document.createElement('div'); d.textContent=(s==null?''
         + '<td class="small">' + (rskpd || '—') + '</td>'
         + '<td class="num mono">' + fmtNilai(rnilai) + '</td></tr>';
     }});
+    if(rMore > 0) rh += '<tr><td colspan="6" class="small" style="text-align:center;color:var(--mut)">… ' + rMore.toLocaleString('id-ID') + ' paket lain di dataset lengkap (unduh CSV)</td></tr>';
     rbody.innerHTML = rh + '</table>';
-    rmeta.textContent = rrows.length + ' RUP RENCANA · TA' + (d.tahun || '—');
+    rmeta.textContent = rrows.length.toLocaleString('id-ID') + ' RUP RENCANA · TA' + (d.tahun || '—');
    }}
   }}
  }}
@@ -1771,10 +1780,10 @@ def _health():
             out["ok"] = False
     except Exception:
         out["items"].append(("RAM", "?"))
-    for s in ("mata", "mata-web"):
+    for s in ("mata-web", "mata-loop"):
         try:
-            r = subprocess.run(["systemctl", "is-active", s], capture_output=True,
-                               text=True, timeout=5)
+            r = subprocess.run(["systemctl", "--user", "is-active", s],
+                               capture_output=True, text=True, timeout=5)
             st = r.stdout.strip()
         except Exception:
             st = "?"

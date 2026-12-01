@@ -26,7 +26,7 @@ import urllib.request
 BASE = "https://data.inaproc.id/dashboard-api"
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_PATH = os.path.join(BASE_DIR, "data", "inaproc_cache.json")
-TTL = 600  # 10 menit; data di sisi mereka refresh harian
+TTL = 6 * 3600  # 10 menit; data di sisi mereka refresh harian
 SOURCE = "https://data.inaproc.id (INAPROC — dashboard-api publik)"
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "

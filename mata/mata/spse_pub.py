@@ -25,7 +25,7 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
 CACHE_PATH = os.path.join(BASE_DIR, "data", "spse_cache.json")
-TTL = 1800  # 30 menit, selaras iklim.py
+TTL = 6 * 3600  # 30 menit, selaras iklim.py
 DEFAULT_SLUG = "acehtengahkab"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"}
